@@ -80,9 +80,9 @@ const PROJECTS = [
     ],
     live: "", code: "",                   // empty links are left out
     status: "Runs privately, so there is no public link.",
-    shot: "shots/notes.svg", alt: "Diagram of a phone syncing with a laptop that holds the database",
+    shot: "shots/notes.webp", alt: "Notes on two phones: upcoming events in dark mode, and a note being edited in light mode",
     shape: "plain",
-    bg: "#eebd98", ink: "#33190c", accent: "#8c3517"
+    bg: "#ffd0da", ink: "#2b0715", accent: "#8c1540"
   }
 ];
 
