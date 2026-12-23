@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Menlo,Consolas,monospace" font-size="15" fill="#3a2418">
+<path d="M150 214h180M490 250v0" fill="none" stroke="#a8492a" stroke-width="4" stroke-dasharray="4 10"/>
+<rect x="40" y="92" width="118" height="232" rx="18" fill="#3a2418"/><rect x="50" y="104" width="98" height="208" rx="9" fill="#fff8ef"/>
+<g fill="#e5cfb8"><rect x="80" y="132" width="56" height="8"/><rect x="80" y="160" width="44" height="8"/><rect x="80" y="188" width="52" height="8"/><rect x="80" y="216" width="36" height="8"/></g>
+<g fill="none" stroke="#a8492a" stroke-width="3"><rect x="61" y="129" width="12" height="12"/><rect x="61" y="157" width="12" height="12"/><rect x="61" y="185" width="12" height="12"/><rect x="61" y="213" width="12" height="12"/><path d="m63 135 4 4 7-9M63 163l4 4 7-9"/></g>
+<rect x="282" y="66" width="318" height="212" rx="14" fill="#3a2418"/><rect x="294" y="78" width="294" height="188" rx="5" fill="#fff8ef"/>
+<path d="M250 278h382l-18 24a10 10 0 0 1-8 4H276a10 10 0 0 1-8-4z" fill="#5c3b29"/>
+<path d="M294 83a5 5 0 0 1 5-5h71v188h-71a5 5 0 0 1-5-5z" fill="#f0dcc6"/>
+<g fill="#3a2418"><text x="308" y="112" font-size="13">Tasks</text><text x="308" y="140" font-size="13">Notes</text><text x="308" y="168" font-size="13">Events</text><text x="308" y="196" font-size="13">Log</text></g>
+<g fill="#a8492a"><path d="M430 142v70c0 12 24 20 54 20s54-8 54-20v-70z"/><ellipse cx="484" cy="142" rx="54" ry="19" fill="#d9794f"/><path d="M430 166c0 12 24 20 54 20s54-8 54-20M430 190c0 12 24 20 54 20s54-8 54-20" fill="none" stroke="#fff8ef" stroke-width="3"/></g>
+<text x="99" y="354" text-anchor="middle">Phone</text><text x="441" y="340" text-anchor="middle">Laptop, with the SQLite database</text>
+</svg>

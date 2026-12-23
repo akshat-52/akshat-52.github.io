@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Akshat Kumar</title>
+<meta name="claude:search" content="A developer portfolio that opens as a terminal window on a pink desktop, with a small pixel duck in the rain. Visitors type commands or scroll through large project sections with screenshots and links, then work experience, education, skills, recommendations and a resume. Similar to a neofetch screen or an interactive terminal website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7a5b8">
+<link rel="artifact-thumbnail" href="og.png">
+<meta name="description" content="Software engineer in Bengaluru. Projects, experience and a terminal you can type in.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://akshat-52.github.io/">
+<meta property="og:title" content="Akshat Kumar, software engineer">
+<meta property="og:description" content="Projects, experience and a terminal you can type in.">
+<meta property="og:image" content="https://akshat-52.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A terminal window with a pixel duck in the rain and the name Akshat Kumar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23140811'/%3E%3Cpath d='M4 4l4 4-4 4' fill='none' stroke='%23ff6f91' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Fira+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--term:#140811;--ink:#f3e9ee;--dim:#b39ca8;--key:#9a92ff;--pink:#ff6f91;--mono:"Fira Code",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:44px}
+body{margin:0;background:var(--term);color:var(--ink);font:15px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;height:44px;padding:0 max(12px,2vw);background:#f7a5b8;color:#2b0715;font-size:14px}
+nav a{padding:10px;white-space:nowrap;text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:700}
+nav time{margin-left:auto;padding-right:8px;font-variant-numeric:tabular-nums}
+#top{min-height:min(calc(100svh - 44px),900px);display:grid;place-items:center;padding:clamp(16px,4vw,56px) max(14px,4vw);
+background:radial-gradient(circle at 8% 112%,#ff9db3 0 27%,transparent 27.2%),radial-gradient(circle at 101% 4%,#7d1035 0 24%,transparent 24.2%),radial-gradient(circle at 96% 10%,#a81846 0 38%,transparent 38.2%),radial-gradient(circle at -4% 20%,#f9698b 0 34%,transparent 34.2%),linear-gradient(120deg,#f0456f,#c9214f 60%,#8e1440)}
+#chips{scroll-margin:58px 0 28px}#term{width:100%;max-width:1120px;min-height:min(620px,calc(100svh - 150px));background:var(--term);border-radius:14px;box-shadow:0 30px 70px #3a001699,0 0 0 1px #ffffff1f;padding:clamp(16px,2.6vw,32px);font:14px/1.6 var(--mono);cursor:text}
+#fetch{display:grid;grid-template-columns:192px minmax(0,1fr);gap:20px;align-items:center}
+#face{position:relative;aspect-ratio:1;overflow:hidden;background:#62628f}
+#face canvas,#face img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+#fetch h1{font:inherit;margin:0}#fetch h1 b{color:var(--key);font-weight:600}
+#sw{display:flex;margin-bottom:16px}#sw i{width:25px;height:20px}
+dl{margin:0}dl div{display:flex;gap:1ch}dt{color:var(--key);font-weight:600;flex:none}dt::after{content:" •";color:var(--ink);font-weight:400}dd{margin:0;overflow-wrap:anywhere}
+#out{max-height:min(26vh,300px);overflow-y:auto;margin-top:22px;overflow-wrap:anywhere}
+#out p{margin:0;white-space:pre-wrap}#out .c{color:var(--dim)}#out .e{color:#ff9aa9}#out a{color:var(--pink)}
+form{display:flex;gap:1ch;align-items:center;margin-top:6px}form>b{color:var(--key)}
+.in{position:relative;flex:1;height:44px}.in>*{position:absolute;inset:0;font:14px/44px var(--mono);padding:0;margin:0;border:0;width:100%;white-space:pre}
+#ghost{color:#826977;pointer-events:none;overflow:hidden}
+#cmd{background:none;color:var(--ink);caret-color:var(--pink);outline:0}
+form:focus-within>b{color:var(--pink)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#chips button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#331a2a;color:var(--ink);font:13px var(--mono);cursor:pointer}#chips button:hover{background:#54283f}
+/* phones zoom in on inputs smaller than 16px */
+@media(pointer:coarse){.in>*{font-size:16px}}
+@media(max-width:560px){
+nav time{display:none}nav{justify-content:space-between}nav a{padding-inline:8px}
+#term{min-height:0}#fetch{grid-template-columns:128px minmax(0,1fr);gap:0 16px}#fetch>div:last-child{display:contents}
+#face{grid-row:1/3}#sw{align-self:end;margin:0 0 10px}#sw i{flex:1;width:auto}#fetch h1{align-self:start}#fetch h1 b{display:block}#fetch h1 i{display:none}
+dl{grid-column:1/-1;margin-top:16px}#chips button{flex:1 1 auto}
+}
+@media(max-width:400px){nav .x,#cv{display:none}}
+</style>
+<nav aria-label="Main"><a href="#top" id="me"></a><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#contact">Contact</a><a id="cv" download hidden>Resume</a><time id="clock"></time></nav>
+<header id="top"><div id="term">
+  <div id="fetch">
+    <div id="face"></div>
+    <div><div id="sw" aria-hidden="true"></div><h1><b>User</b><i style="font-style:normal"> • </i><span id="who"></span></h1><dl id="info"></dl></div>
+  </div>
+  <div id="out" role="log" aria-live="polite" tabindex="-1"></div>
+  <form id="f"><b aria-hidden="true">~ ❯</b><div class="in"><span id="ghost" aria-hidden="true"></span><input id="cmd" aria-label="Type a command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></div></form>
+  <div id="chips"></div>
+</div></header>
+<style>
+.p{background:var(--b);color:var(--i);padding:clamp(48px,7vw,104px) max(16px,5vw)}
+.p>div{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+.p.wide>div{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.p h2{font:700 clamp(28px,3.4vw,38px)/1.1 "Fira Sans",sans-serif;margin:0 0 12px}
+.p .l{font-size:clamp(17px,1.7vw,20px);line-height:1.3;margin:0 0 22px;text-wrap:balance}
+.p ul{margin:0 0 22px;padding:0;list-style:none}.p li{padding-left:1.7em;position:relative;margin-bottom:9px;max-width:60ch}
+.p li::before{content:"❯";position:absolute;left:0;color:var(--a);font-family:var(--mono);font-weight:600}
+.p .s{font:13px/1.5 var(--mono);margin:0 0 24px}
+.go{display:flex;flex-wrap:wrap;gap:12px}.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 2px var(--a)}
+.go a.m{background:var(--a);color:var(--b)}.go a:hover{text-decoration:underline}.p :focus-visible{outline-color:var(--a)}
+.p .story{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,4vw,56px);margin:0;padding-top:28px;border-top:2px solid var(--a)}
+.story h3{margin:0 0 4px;font-size:16px;color:var(--a)}.story p{margin:0;max-width:52ch}
+.p.phone img{width:min(290px,76%);margin:auto;border-radius:34px;border:9px solid #07100e;box-shadow:0 28px 50px #0006}
+.p.wide img{width:100%;border-radius:10px;box-shadow:0 26px 60px #0000003d,0 0 0 1px #0000001f}
+.p.plain img{width:100%}
+@media(max-width:699px){.p .story,.p>div,.p.wide>div{grid-template-columns:minmax(0,1fr)}}
+footer{background:#a81846;color:#fff;padding:clamp(48px,7vw,96px) max(16px,5vw)}
+footer>div{max-width:1240px;margin:auto}footer h2{font:700 clamp(25px,3vw,34px)/1.15 "Fira Sans",sans-serif;margin:0 0 24px;max-width:20ch;text-wrap:balance}
+footer .go{--a:#fff;--b:#a81846}footer :focus-visible{outline-color:#fff}
+</style>
+<main id="projects"></main>
+<style>
+#work,#words{padding:clamp(48px,7vw,96px) max(16px,5vw)}
+#work>div,#words>div{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px)}
+#work h2,#words h2{font:700 clamp(28px,3.4vw,38px)/1.1 "Fira Sans",sans-serif;margin:0 0 26px}
+#work ol{list-style:none;margin:0;padding:0}#work ul{margin:8px 0 0;padding-left:18px;max-width:56ch}#work ul li{margin-top:4px}
+#work ol>li{position:relative;padding:0 0 28px 30px}
+#work ol>li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;background:var(--pink)}
+#work ol>li:not(:last-child)::after{content:"";position:absolute;left:5px;top:25px;bottom:-1px;width:2px;background:#54283f}
+#work h3{font-size:18px;line-height:1.3;margin:0}#work p{margin:2px 0 0;color:var(--dim)}#work .at{color:var(--ink)}#work .t{font:13px/1.6 var(--mono);color:var(--key)}
+#skills{grid-column:1/-1}#skills dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,40px)}#skills dl div{display:block}
+#skills dt{font:13px/1.6 var(--mono)}#skills dt::after{content:""}#skills dd{font-size:18px;line-height:1.6}
+@media(max-width:699px){#skills dl{grid-template-columns:repeat(2,minmax(0,1fr))}#skills dd{font-size:16px}}
+#words{background:#f7a5b8;color:#2b0715}#words>div{grid-template-columns:repeat(2,minmax(0,1fr))}#words h2{grid-column:1/-1;margin:0 0 -14px}
+#words figure{margin:0}#words blockquote{margin:0 0 14px;font-size:clamp(18px,1.9vw,23px);line-height:1.35;text-wrap:pretty}#words figcaption b{display:block}
+@media(max-width:699px){#work>div,#words>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work"><div><div><h2>Experience</h2><ol id="jobs"></ol></div><div id="education"><h2>Education</h2><ol id="schools"></ol><h2 style="margin-top:20px">Certifications</h2><ol id="certs"></ol></div><div id="skills"><h2>Skills</h2><dl id="skl"></dl></div></div></section>
+<section id="words"><div><h2>What colleagues say</h2></div></section>
+<footer id="contact"><div><h2 id="about"></h2><div class="go" id="links"></div></div></footer>
+<style>
+dialog{width:min(380px,calc(100vw - 32px));padding:24px;border:0;border-radius:14px;background:var(--term);color:var(--ink);box-shadow:0 30px 70px #000a,0 0 0 1px #ffffff2b}
+dialog::backdrop{background:#2a0514b3}dialog h2{margin:0 0 4px;font-size:20px}dialog p{margin:0 0 16px;color:var(--dim)}
+dialog a,dialog button{display:block;width:100%;min-height:44px;margin-top:8px;padding:10px 16px;border:0;border-radius:8px;background:#331a2a;color:var(--ink);font:600 15px/24px "Fira Sans",sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+dialog a:hover,dialog button:hover{background:#54283f}#gmail{background:var(--pink);color:#2b0715}dialog #copied{margin:10px 0 0;min-height:1.5em}dialog form{display:block;margin:0}#shut{background:none;color:var(--dim);text-align:center}
+</style>
+<dialog id="mail" aria-labelledby="mt"><h2 id="mt">Contact me</h2><p>Pick how you want to write.</p>
+<a id="gmail" target="_blank" rel="noopener">Gmail</a><a id="outlook" target="_blank" rel="noopener">Outlook</a><a id="mailapp">Email app on this device</a><button type="button" id="copy">Copy my address</button>
+<p id="copied" role="status"></p><form method="dialog"><button id="shut">Close</button></form></dialog>
+<script src="projects.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const A=(u,t,c='')=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+
+const L=(l,t,c='')=>l.mail?`<a class="${c}" href="#contact" data-mail="${esc(l.mail)}">${esc(t)}</a>`:A(l.url,t,c);
+const to=()=>atob(ME.links.find(l=>l.mail).mail);
+document.addEventListener('click',e=>{if(e.target.closest('[data-mail]')){e.preventDefault();$('copied').textContent='';
+ const q=encodeURIComponent(to());$('gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+q;$('outlook').href='https://outlook.live.com/mail/0/deeplink/compose?to='+q;$('mailapp').href='mailto:'+to();$('mail').showModal()}});
+$('copy').addEventListener('click',async()=>{let ok=1;try{await navigator.clipboard.writeText(to())}catch{ok=0}$('copied').textContent=ok?'Address copied.':'Copying is blocked here. Try Gmail or Outlook.'});
+$('mail').addEventListener('click',e=>{if(e.target==$('mail'))$('mail').close()});
+
+// Page content
+{const[a,...b]=ME.name.split(' ');$('me').innerHTML=esc(a)+`<span class="x"> ${esc(b.join(' '))}</span>`;$('me').setAttribute('aria-label',ME.name)}$('who').textContent=ME.name; $('about').textContent=ME.about;
+const CV=(t,c='')=>`<a class="${c}" href="${esc(ME.resume)}" download>${esc(t)}</a>`;
+$('links').innerHTML=(ME.resume?CV('Download resume','m'):'')+[{label:'GitHub',url:ME.github},...ME.links].map((l,i)=>L(l,l.label,i||ME.resume?'':'m')).join('');
+$('sw').innerHTML=['#2b1522','#e8364f','#3fc46b','#f2b84b','#7b74ff','#ff6f91','#4fd1b5','#f3e9ee'].map(c=>`<i style="background:${c}"></i>`).join('');
+$('projects').innerHTML=PROJECTS.map(p=>`<section class="p ${esc(p.shape)}" id="${esc(p.id)}" style="--b:${esc(p.bg)};--i:${esc(p.ink)};--a:${esc(p.accent)}"><div><div>
+<h2>${esc(p.name)}</h2><p class="l">${esc(p.line)}</p><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<p class="s">Built with ${esc(p.stack)}</p><div class="go">${p.live?A(p.live,'Open '+p.name,'m'):''}${p.code?A(p.code,'View code'):''}</div>${p.status?`<p style="margin:0">${esc(p.status)}</p>`:''}
+</div><img src="${esc(p.shot)}" alt="${esc(p.alt)}">${p.story?`<div class="story">${p.story.map(x=>`<div><h3>${esc(x.q)}</h3><p>${esc(x.a)}</p></div>`).join('')}</div>`:''}</div></section>`).join('');
+
+$('jobs').innerHTML=JOBS.map(j=>`<li><h3>${esc(j.role)}</h3><p class="at">${esc(j.at)}</p><p class="t">${esc(j.when)}</p><p>${esc(j.where)}</p><p>${esc(j.skills)}</p>${j.points?`<ul>${j.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</li>`).join('');
+$('schools').innerHTML=SCHOOLS.map(j=>`<li><h3>${esc(j.name)}</h3>${j.what?`<p class="at">${esc(j.what)}</p>`:''}<p class="t">${esc(j.when)}</p>${j.grade?`<p>Grade ${esc(j.grade)}</p>`:''}</li>`).join('');
+$('words').hidden=!WORDS.length;$('words').firstChild.insertAdjacentHTML('beforeend',WORDS.map(w=>`<figure><blockquote>“${esc(w.text)}”</blockquote><figcaption><b>${esc(w.who)}</b>${esc(w.as)}</figcaption></figure>`).join(''));
+
+$('certs').innerHTML=CERTS.map(c=>`<li><h3>${esc(c.name)}</h3><p>${esc(c.by)}</p></li>`).join('');
+$('skl').innerHTML=SKILLS.map(g=>`<div><dt>${esc(g.group)}</dt>${g.items.map(i=>`<dd>${esc(i)}</dd>`).join('')}</div>`).join('');
+
+// Info rows
+$('info').innerHTML=[['Role',JOBS[0].role+' at '+JOBS[0].at],['Location',ME.location],['Projects',PROJECTS.map(p=>p.name).join(', ')],['Builds with',ME.builds],['Up time','<span id="up">0 secs</span>'],['Shell','type help']]
+ .map(([k,v])=>`<div><dt>${k}</dt><dd>${k=='Up time'?v:esc(v)}</dd></div>`).join('');
+if(ME.resume){$('cv').href=ME.resume;$('cv').hidden=false}
+const t0=Date.now(), n=(x,w)=>x+' '+w+(x==1?'':'s');
+const tick=()=>{const s=Math.floor((Date.now()-t0)/1000),m=Math.floor(s/60);$('up').textContent=m?n(m,'min')+', '+n(s%60,'sec'):n(s,'sec');
+ $('clock').textContent=new Date().toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})};
+tick();setInterval(tick,1000);
+
+// Pixel picture: rain behind and in front of a 64 by 64 portrait with a clear background
+{
+ const c=document.createElement('canvas');c.width=c.height=64;c.setAttribute('role','img');c.setAttribute('aria-label','Pixel duck in headphones, standing in the rain');$('face').append(c);
+ const x=c.getContext('2d'),r=(f,...a)=>{x.fillStyle=f;x.fillRect(...a)},me=new Image;
+ const drops=Array.from({length:34},(_,i)=>[(i*27)%64,(i*37)%70,i%3+1]);
+ const draw=f=>{
+  r('#62628f',0,0,64,64);
+  r('#53537f',0,30,9,34);r('#53537f',11,22,6,42);r('#53537f',47,25,8,39);r('#53537f',57,34,7,30);
+  for(const[a,b]of[[3,34],[6,39],[13,27],[50,30],[52,36],[60,39]])r('#f2c86b',a,b,1,2);
+  for(const[a,b,v]of drops.slice(0,24))r('#9292bd',a,(b+f*(v+1))%70-4,1,3);
+  if(me.naturalWidth)x.drawImage(me,0,0,64,64);
+  for(const[a,b,v]of drops.slice(24))r('#d3d3f0',a,(b+f*(v+2))%72-5,1,4);
+ };
+ let f=8;me.onload=()=>draw(f);me.src=ME.avatar;draw(f);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!document.hidden)draw(++f)},110);
+}
+
+// Terminal
+const out=$('out'),cmd=$('cmd'),hist=[];let at=0;
+const say=(h,c='')=>{out.insertAdjacentHTML('beforeend',`<p class="${c}">${h}</p>`)};
+const find=s=>PROJECTS.find(p=>p.id==s||p.name.toLowerCase()==s);
+const jump=id=>document.getElementById(id).scrollIntoView();
+const C={
+ help(){say('projects      list what I have built\nshow &lt;name>   jump to a project\nopen &lt;name>   launch it in a new tab\nexperience    where I have worked\neducation     where I studied\nskills        what I work with\ncerts         certificates I hold\nstory &lt;name>  how a project came together\nresume        download my resume\nabout         who this is\ncontact       where to find me\nclear         clean the screen\n\nTab completes, ↑ brings back old commands.')},
+ projects(){PROJECTS.forEach(p=>say(`<b>${esc(p.id.padEnd(9))}</b> ${esc(p.line)}`));say('Try: show '+esc(PROJECTS[0].id),'c')},
+ show(a){const p=find(a);p?(say('Going to '+esc(p.name)+'.'),jump(p.id)):miss(a,'show')},
+ open(a){const p=find(a);if(!p)return miss(a,'open');if(!p.live)return say(esc(p.status||'No public link yet.'));
+  say('Opening '+A(p.live,p.live));out.lastChild.querySelector('a').click()},
+ experience(){JOBS.forEach(j=>say(`<b>${esc(j.at)}</b>  ${esc(j.role)}\n${esc(j.when)}`))},
+ education(){SCHOOLS.forEach(j=>say(`<b>${esc(j.name)}</b>${j.what?'  '+esc(j.what):''}\n${esc(j.when)}`))},
+ certs(){CERTS.forEach(c=>say(`<b>${esc(c.by)}</b>  ${esc(c.name)}`))},
+ skills(){SKILLS.forEach(g=>say(`<b>${esc(g.group)}</b>  ${esc(g.items.join(', '))}`))},
+ story(a){const p=find(a);p&&p.story?p.story.forEach(x=>say(`<b>${esc(x.q)}</b>\n${esc(x.a)}`)):miss(a,'story')},
+ resume(){if(!ME.resume)return say('No resume here yet.');say('Downloading '+CV(ME.resume));out.lastChild.querySelector('a').click()},
+ about(){say(esc(ME.about))},
+ contact(){say([{label:'GitHub',url:ME.github},...ME.links].map(l=>l.mail?'Email  '+L(l,l.label):esc(l.label)+'  '+A(l.url,l.url.replace(/^https?:\/\//,''))).join('\n'))},
+ clear(){out.textContent=''},
+ whoami(){say('A visitor with good taste in terminals.')},
+ sudo(){say('Nice try. This incident will be reported to the duck.','e')}
+};
+const alias={ls:'projects',cd:'show',cat:'show',man:'help',work:'experience',school:'education',cv:'resume'};
+const miss=(a,v)=>say(a?`No project called ${esc(a)}. Type projects to see them.`:`Which one? For example: ${v} ${esc(PROJECTS[0].id)}`,'e');
+const words=['help','projects',...PROJECTS.flatMap(p=>['show '+p.id,'open '+p.id,'story '+p.id]),'experience','education','skills','certs','resume','about','contact','clear','whoami'];
+const hint=()=>{const v=cmd.value;return v?words.find(w=>w.startsWith(v.toLowerCase())&&w!=v)||'':''};
+const ghost=()=>{const h=hint();$('ghost').textContent=h?cmd.value+h.slice(cmd.value.length):cmd.value?'':'type help or scroll'};
+const run=s=>{s=s.trim();if(!s)return;hist.push(s);at=hist.length;say('❯ '+esc(s),'c');
+ const[a,...b]=s.toLowerCase().split(/\s+/),k=Object.hasOwn(alias,a)?alias[a]:a;
+ Object.hasOwn(C,k)?C[k](b.join(' ')):find(k)?C.show(k):say(`Unknown command: ${esc(a)}. Type help for the list.`,'e');
+ out.scrollTop=out.scrollHeight};
+$('f').addEventListener('submit',e=>{e.preventDefault();run(cmd.value);cmd.value='';ghost()});
+cmd.addEventListener('input',ghost);
+cmd.addEventListener('keydown',e=>{const h=hint();
+ if((e.key=='Tab'&&!e.shiftKey||e.key=='ArrowRight'&&cmd.selectionStart==cmd.value.length)&&h){e.preventDefault();cmd.value=h;ghost()}
+ if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();at=Math.max(0,Math.min(hist.length,at+(e.key=='ArrowUp'?-1:1)));cmd.value=hist[at]||'';ghost()}});
+$('term').addEventListener('click',e=>{if(!e.target.closest('a,button')&&!String(getSelection()))cmd.focus({preventScroll:true})});
+$('chips').innerHTML=['help','projects','experience','education','skills','resume','contact'].map(c=>`<button type="button">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{if(e.target.matches('button')){run(e.target.textContent);$('chips').scrollIntoView({block:'nearest'})}});
+ghost();if(matchMedia('(hover:hover)').matches&&!location.hash)cmd.focus({preventScroll:true});
+}
+</script></body></html>
